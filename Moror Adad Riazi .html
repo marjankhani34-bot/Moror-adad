@@ -1,0 +1,178 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>مرور اعداد -- مرجان عبداله‌خانی</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;min-height:100vh;font-family:Tahoma,"Vazirmatn",Arial,sans-serif;color:#eaf7ff;display:flex;justify-content:center;overflow-x:hidden;
+ background:linear-gradient(135deg,#04121f,#082a44 25%,#0d4a6b 50%,#082a44 75%,#04121f);
+ background-size:400% 400%;animation:bgmove 16s ease infinite}
+@keyframes bgmove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+
+/* پس‌زمینه انیمیشنی آبی */
+#bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#bg .blob{position:absolute;border-radius:50%;filter:blur(50px);opacity:.55;animation:float 12s ease-in-out infinite}
+#bg .b1{width:300px;height:300px;background:#00a8ff;top:-80px;left:-80px;animation-delay:0s}
+#bg .b2{width:340px;height:340px;background:#0066ff;bottom:-100px;right:-90px;animation-delay:-3s}
+#bg .b3{width:260px;height:260px;background:#00e5ff;top:35%;right:-100px;animation-delay:-6s}
+#bg .b4{width:240px;height:240px;background:#0044aa;bottom:5%;left:-90px;animation-delay:-9s}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-40px) scale(1.2)}}
+
+#bg .bubble{position:absolute;bottom:-80px;border-radius:50%;background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.9),rgba(120,220,255,.25) 60%,transparent 70%);border:1px solid rgba(160,230,255,.5);animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.9}100%{transform:translateY(-115vh) scale(1.1);opacity:0}}
+
+#bg .spark{position:absolute;color:#bfefff;font-size:14px;opacity:.8;animation:twinkle 2.5s ease-in-out infinite;text-shadow:0 0 8px #7ee8fa,0 0 16px #00b8ff}
+@keyframes twinkle{0%,100%{opacity:.15;transform:scale(.5) rotate(0)}50%{opacity:1;transform:scale(1.5) rotate(180deg)}}
+
+#bg .glow{position:absolute;top:15px;left:20px;width:110px;height:110px;border-radius:50%;
+ background:radial-gradient(circle,#eaffff,#7ee8fa 55%,#00a8ff);
+ box-shadow:0 0 40px #00b8ff,0 0 90px #0066ff;animation:sun 6s ease-in-out infinite}
+@keyframes sun{0%,100%{transform:scale(1);filter:brightness(1)}50%{transform:scale(1.12);filter:brightness(1.25)}}
+
+#bg .cloud{position:absolute;background:rgba(180,230,255,.55);border-radius:50px;filter:blur(1px);animation:drift linear infinite}
+#bg .cloud::before,#bg .cloud::after{content:'';position:absolute;background:inherit;border-radius:50%}
+#bg .c1{width:110px;height:34px;top:12%;left:-140px;animation-duration:38s}
+#bg .c1::before{width:50px;height:50px;top:-22px;left:16px}
+#bg .c1::after{width:38px;height:38px;top:-16px;left:58px}
+#bg .c2{width:90px;height:28px;top:30%;left:-140px;animation-duration:52s;animation-delay:-12s}
+#bg .c2::before{width:42px;height:42px;top:-18px;left:14px}
+#bg .c2::after{width:30px;height:30px;top:-12px;left:48px}
+@keyframes drift{0%{transform:translateX(0)}100%{transform:translateX(120vw)}}
+
+#bg .wave{position:absolute;left:-10%;bottom:-60px;width:120%;height:220px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 100%,rgba(0,168,255,.35),transparent 65%);
+ animation:wave 10s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:translateY(0) scaleX(1)}50%{transform:translateY(-16px) scaleX(1.05)}}
+
+#app{position:relative;z-index:2;width:100%;max-width:540px;padding:14px;text-align:center}
+h1{font-size:26px;margin:10px 0 4px;color:#8fe9ff;text-shadow:0 0 18px rgba(0,184,255,.7)}
+.sub{font-size:15px;margin:2px 0 14px;color:#a9d8ee}
+.card{background:rgba(10,40,64,.55);border:1px solid rgba(120,220,255,.35);border-radius:26px;padding:16px;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 22px rgba(0,180,255,.12);margin-bottom:12px;backdrop-filter:blur(8px)}
+.big{font-size:21px;font-weight:bold;margin:6px 0 12px;color:#fff}
+.btn{font-family:inherit;font-size:21px;font-weight:bold;border:0;border-radius:22px;padding:12px 28px;background:linear-gradient(180deg,#33c9ff,#0077b6);color:#03202b;box-shadow:0 6px 0 #004e7a;cursor:pointer;margin:4px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #004e7a}
+.btn.alt{background:linear-gradient(180deg,#4be08a,#1f9d5c);box-shadow:0 6px 0 #146b3e;color:#03211a}
+.btn.gray{background:linear-gradient(180deg,#6f93b0,#456b88);box-shadow:0 6px 0 #2d4a61;color:#eaf7ff;font-size:16px;padding:9px 16px}
+.top{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:bold;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(0,30,55,.6);border:1px solid rgba(120,220,255,.4);border-radius:14px;padding:4px 10px;font-size:14px;color:#d8f4ff}
+.bar{height:12px;background:rgba(255,255,255,.14);border-radius:8px;overflow:hidden;margin-bottom:8px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#00b8ff,#7ee8fa);transition:width .4s}
+.mute{font-size:20px;background:rgba(255,255,255,.12);color:#dff6ff;border:0;border-radius:50%;width:40px;height:40px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.field{min-height:140px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;font-size:40px;background:rgba(255,255,255,.08);border:3px dashed rgba(120,220,255,.5);border-radius:20px;padding:10px}
+.field span{display:inline-block}
+.empty{font-size:19px;color:#9fc9de}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.opt{font-family:inherit;font-size:36px;font-weight:bold;padding:12px;border:0;border-radius:22px;background:linear-gradient(180deg,#2f7fc4,#1b5a92);color:#fff;box-shadow:0 5px 0 #123f66;cursor:pointer}
+.opt.ok{background:linear-gradient(180deg,#4be08a,#2bb96a);box-shadow:0 5px 0 #1c8a4e}
+.opt.no{background:linear-gradient(180deg,#ff7a7a,#e04b4b);box-shadow:0 5px 0 #a83232;animation:sh .4s}
+.opt:disabled{opacity:.45;cursor:not-allowed}
+@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes pop{0%{transform:scale(.3)}80%{transform:scale(1.15)}100%{transform:scale(1)}}
+.msg{height:28px;font-size:20px;font-weight:bold;margin-top:8px;color:#9dffb0}
+.match{position:relative;direction:ltr;display:flex;justify-content:space-between;padding:6px 14px}
+.col{display:flex;flex-direction:column;gap:12px;z-index:2}
+.n{font-family:inherit;width:68px;height:68px;font-size:32px;font-weight:bold;border:0;border-radius:50%;background:linear-gradient(180deg,#2f7fc4,#1b5a92);color:#fff;box-shadow:0 4px 0 #123f66}
+.n.sel{background:linear-gradient(180deg,#33c9ff,#0077b6);box-shadow:0 4px 0 #004e7a;transform:scale(1.12)}
+.n.done{background:linear-gradient(180deg,#4be08a,#2bb96a);box-shadow:0 4px 0 #1c8a4e}
+.t{width:128px;height:68px;border:3px solid #2f7fc4;border-radius:18px;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.t.done{border-color:#3ecf7a;background:#e8fff0}
+.t.bad{animation:sh .4s;border-color:#ff6b6b}
+svg.ov{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
+.end .stars{font-size:54px;animation:pop .6s}
+.foot{font-size:13px;color:#9fc9de;margin-top:10px}
+.timer{font-size:16px;font-weight:bold;color:#ffd166}
+.timer.warn{color:#ff6b6b;animation:sh .35s infinite}
+.tbar{height:16px;background:rgba(255,255,255,.14);border-radius:10px;overflow:hidden;margin:8px 0 2px}
+.tbar i{display:block;height:100%;background:linear-gradient(90deg,#7ee8fa,#00a8ff);transition:width .2s linear}
+.cmpbox{display:flex;align-items:center;justify-content:center;gap:14px;font-size:64px;direction:ltr;margin:10px 0}
+.cmpbox b{color:#8fe9ff;text-shadow:0 0 20px rgba(0,184,255,.7)}
+.heart{font-size:16px;letter-spacing:1px;direction:ltr;display:inline-block}
+.pill.lives{padding:4px 8px}
+.teacher{background:rgba(0,25,45,.55);border-radius:18px;padding:12px;text-align:right;font-size:15px;line-height:1.9;color:#dff6ff}
+.teacher table{width:100%;border-collapse:collapse;font-size:13px}
+.teacher th,.teacher td{border:1px solid rgba(120,220,255,.25);padding:5px;text-align:center}
+.badge{display:inline-block;padding:2px 9px;border-radius:10px;font-size:12px;font-weight:bold}
+.b-ok{background:#3ecf7a;color:#04211a}
+.b-no{background:#ff6b6b;color:#2b0000}
+.snow{position:fixed;top:-10px;font-size:20px;pointer-events:none;z-index:99;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(360deg);opacity:.2}}
+.thank{background:linear-gradient(135deg,rgba(0,168,255,.28),rgba(0,102,255,.28));border:1px solid rgba(120,220,255,.45);border-radius:18px;padding:12px;margin:10px 0;font-size:17px;color:#eaffff}
+</style>
+</head>
+<body>
+<div id="bg">
+ <div class="glow"></div>
+ <div class="cloud c1"></div><div class="cloud c2"></div>
+ <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div>
+ <div class="wave"></div>
+</div>
+<div id="app"></div>
+<script>
+const $=s=>document.querySelector(s);
+const fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[d]);
+const rnd=n=>Math.floor(Math.random()*n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SHAPES=['⚽','🚀','🧩','🚗','🎮','🦖','🏀','🎯'];
+const PER=4, MAXN=8, START_LIVES=8;
+let stage=1,q=0,locked=false;
+let stats={correct:0,wrong:0,score:0,lives:START_LIVES,byQ:[],times:[]};
+let usedStage1=[];let studentName='';let teacherOpen=false;
+
+(function(){const bg=$('#bg');
+ for(let i=0;i<26;i++){const b=document.createElement('div');b.className='bubble';const s=10+rnd(46);b.style.width=s+'px';b.style.height=s+'px';b.style.left=rnd(100)+'vw';b.style.animationDuration=(10+rnd(18))+'s';b.style.animationDelay=(-rnd(20))+'s';bg.appendChild(b)}
+ for(let i=0;i<32;i++){const s=document.createElement('div');s.className='spark';s.textContent=['✨','⭐','🌟','💫'][rnd(4)];s.style.left=rnd(100)+'vw';s.style.top=rnd(100)+'vh';s.style.animationDelay=(rnd(25)/10)+'s';s.style.fontSize=(10+rnd(16))+'px';bg.appendChild(s)}
+})();
+
+let ac=null,musicOn=true,timer=null,step=0;
+const TUNE=[[523,1],[587,1],[659,1],[523,1],[659,1],[587,1],[659,2],[698,1],[659,1],[587,1],[523,1],[587,1],[784,1],[659,2]];
+function tone(f,t,d,type='triangle',v=.12){if(!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d)}
+function music(){clearTimeout(timer);if(!musicOn||!ac)return;const [f,b]=TUNE[step%TUNE.length],d=.28*b;tone(f,ac.currentTime,d*1.3,'triangle',.08);if(step%4==0)tone(f/2,ac.currentTime,d*2,'sine',.05);step++;timer=setTimeout(music,d*1000)}
+function sfx(ok){if(!ac)return;const t=ac.currentTime;if(ok){[784,988,1318,1568].forEach((f,i)=>tone(f,t+i*.09,.28,'square',.07))}else{tone(220,t,.25,'sawtooth',.05);tone(180,t+.12,.25,'sawtooth',.05)}}
+function applause(){if(!ac)return;const t=ac.currentTime;for(let i=0;i<28;i++){const f=400+rnd(1400);tone(f,t+i*.035,.06,'square',.035);tone(f*1.3,t+i*.035,.05,'triangle',.03)}}
+function startAudio(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();music()}
+function toggleMusic(){musicOn=!musicOn;const m=$('#mu');if(m)m.textContent=musicOn?'🔊':'🔇';musicOn?music():clearTimeout(timer)}
+
+function snow(){for(let i=0;i<26;i++){const s=document.createElement('div');s.className='snow';s.textContent=['❄️','❄','✳️','💠','✨'][rnd(5)];s.style.left=rnd(100)+'vw';s.style.animationDuration=(1.6+rnd(12)/10)+'s';s.style.fontSize=(14+rnd(18))+'px';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
+
+function tallySVG(n,w=130){const groups=Math.ceil(n/5);let s='',x=6;for(let g=0;g<groups;g++){const c=Math.min(5,n-g*5),lines=Math.min(c,4);for(let i=0;i<lines;i++){s+=`<line x1="${x+i*9}" y1="6" x2="${x+i*9}" y2="46" />`}if(c==5)s+=`<line x1="${x-4}" y1="40" x2="${x+4*9}" y2="12"/>`;x+=lines*9+14}return `<svg viewBox="0 0 ${Math.max(x,50)} 52" width="${w}" height="52" stroke="#0b3a4a" stroke-width="5" stroke-linecap="round">${s}</svg>`}
+function options(n,min,max){const s=new Set([n]);while(s.size<4)s.add(min+rnd(max-min+1));return shuf([...s])}
+function hearts(){return '❤️'.repeat(stats.lives)+'🖤'.repeat(Math.max(0,START_LIVES-stats.lives))+` <span style="font-size:13px">(${fa(stats.lives)}/${fa(START_LIVES)})</span>`}
+function head(){return `<div class="top"><span class="pill">مرحله ${fa(stage)} از ${fa(4)}</span><span class="pill">⭐ امتیاز: ${fa(stats.score)}</span><span class="pill lives heart">${hearts()}</span><span class="timer" id="tm">⏱</span><button class="mute" id="mu" onclick="toggleMusic()">${musicOn?'🔊':'🔇'}</button></div><div class="bar"><i style="width:${(q/PER)*100}%"></i></div>`}
+
+let timeLeft=20,tick=null,totalTime=20;
+function startTimer(sec=20){clearInterval(tick);totalTime=sec;timeLeft=sec;const el=$('#tm');if(el)el.textContent='⏱ '+fa(timeLeft);const tb=$('#tbar');if(tb)tb.style.width='100%';
+ tick=setInterval(()=>{timeLeft--;const e=$('#tm');if(e){e.textContent='⏱ '+fa(Math.max(timeLeft,0));if(timeLeft<=5)e.classList.add('warn')}const b=$('#tbar');if(b)b.style.width=Math.max(0,timeLeft/totalTime*100)+'%';
+  if(timeLeft<=0){clearInterval(tick);if(!locked){locked=true;document.querySelectorAll('.opt').forEach(o=>o.disabled=true);const m=$('#msg');if(m)m.textContent='زمان تمام شد! ⏰';stats.wrong++;stats.byQ.push({stage,q:q+1,ok:false});stats.lives--;sfx(false);updateHearts();setTimeout(()=>{if(stats.lives<=0)end(true);else advance()},1200)}}},1000)}
+function stopTimer(){clearInterval(tick);const e=$('#tm');if(e)e.classList.remove('warn')}
+function updateHearts(){const h=document.querySelector('.heart');if(h)h.innerHTML=hearts()}
+
+function home(){$('#app').innerHTML=`<div class="card" style="margin-top:24px"><div style="font-size:56px">🚀🎯🧠</div><h1>مرور اعداد</h1><div class="sub">طراح: مرجان عبداله‌خانی</div><p class="big">بیا با هم بشماریم و مقایسه کنیم! ⚡</p><input id="nameIn" placeholder="نام دانش‌آموز" style="font-family:inherit;font-size:17px;padding:10px 14px;border-radius:14px;border:0;width:80%;text-align:center;margin-bottom:12px"><br><button class="btn" onclick="startGame()">شروع بازی ▶</button><button class="btn gray" onclick="teacherPanel()">ورود معلم 🔐</button></div><div class="foot">طراح: مرجان عبداله‌خانی</div>`}
+function startGame(){studentName=($('#nameIn')?.value||'دانش‌آموز').trim()||'دانش‌آموز';stats={correct:0,wrong:0,score:0,lives:START_LIVES,byQ:[],times:[]};usedStage1=[];stage=1;q=0;startAudio();next()}
+function next(){locked=false;if(stage==1)q1();else if(stage==2)q2();else if(stage==3)q3();else q4()}
+function advance(){stopTimer();q++;if(q>=PER){stage++;q=0;if(stage==2){intro(2);return}if(stage==3){intro(3);return}if(stage==4){intro(4);return}end();return}next()}
+function intro(s){const map={2:{i:'📏',t:'مرحله ۲: چوب‌خط'},3:{i:'🔗',t:'مرحله ۳: وصل کردن'},4:{i:'⚖️',t:'مرحله ۴: بزرگ‌تر / کوچک‌تر'}};$('#app').innerHTML=`<div class="card" style="margin-top:40px"><div style="font-size:60px">${map[s].i}</div><div class="big">آفرین ${studentName}! ${map[s].t}</div><p>${s==2?'چوب‌خط‌ها را بشمار و عدد درست را علامت بزن.':s==3?'عدد را به چوب‌خط مناسب وصل کن.':'بدون نماد: فقط بگو کدام بزرگ‌تر یا کوچک‌تر است. ۴۰ ثانیه فرصت داری!'}</p><button class="btn alt" onclick="next()">برو مرحله بعد ▶</button></div>`}
+
+function q1(){let n;let guard=0;do{n=rnd(MAXN+1);guard++}while(usedStage1.includes(n)&&guard<50);usedStage1.push(n);const sh=SHAPES[rnd(SHAPES.length)];let f=n==0?'<div class="empty">هیچ شکلی نیست!</div>':Array.from({length:n},()=>`<span style="transform:rotate(${rnd(30)-15}deg);margin:${rnd(6)}px">${sh}</span>`).join('');$('#app').innerHTML=head()+`<div class="card"><div class="big">${studentName} جان، بشمار و گزینه درست را بزن 👇</div><div class="field">${f}</div><div class="opts">${options(n,0,MAXN).map(o=>`<button class="opt" onclick="pick(this,${o==n})">${fa(o)}</button>`).join('')}</div><div class="msg" id="msg"></div></div>`;startTimer(20)}
+function q2(){const n=1+rnd(MAXN);$('#app').innerHTML=head()+`<div class="card"><div class="big">${studentName} جان، عدد چوب‌خط را بزن 👇</div><div class="field">${tallySVG(n,200)}</div><div class="opts">${options(n,1,MAXN).map(o=>`<button class="opt" onclick="pick(this,${o==n})">${fa(o)}</button>`).join('')}</div><div class="msg" id="msg"></div></div>`;startTimer(20)}
+function pick(b,ok){if(locked)return;if(ok){locked=true;stopTimer();b.classList.add('ok');sfx(true);snow();applause();stats.correct++;stats.score+=10;stats.byQ.push({stage,q:q+1,ok:true});$('#msg').textContent=['آفرین '+studentName+'! 🌟','عالی بود '+studentName+'! 👏','احسنت '+studentName+'! 💪','قهرمانی '+studentName+'! 🏆'][rnd(4)];setTimeout(advance,1200)}else{b.classList.add('no');sfx(false);stats.wrong++;stats.byQ.push({stage,q:q+1,ok:false});stats.lives--;updateHearts();$('#msg').textContent='دوباره امتحان کن '+studentName+' 💪';setTimeout(()=>b.classList.remove('no'),500);if(stats.lives<=0){locked=true;stopTimer();setTimeout(()=>end(true),900)}}}
+
+let sel=null,matched=0;
+function q3(){sel=null;matched=0;const L=shuf([1,2,3,4,5,6,7,8]).slice(0,6);const right=shuf(L.slice());$('#app').innerHTML=head()+`<div class="card"><div class="big">${studentName} جان، عدد را به چوب‌خط وصل کن 🔗</div><div class="match" id="mt"><svg class="ov" id="ov"></svg><div class="col">${L.map(n=>`<button class="n" data-n="${n}" onclick="selN(this)">${fa(n)}</button>`).join('')}</div><div class="col">${right.map(n=>`<div class="t" data-n="${n}" onclick="selT(this)">${tallySVG(n,110)}</div>`).join('')}</div></div><div class="msg" id="msg"></div></div>`;startTimer(35)}
+function selN(b){if(b.classList.contains('done'))return;document.querySelectorAll('.n.sel').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel=b}
+function selT(t){if(!sel||t.classList.contains('done'))return;if(sel.dataset.n===t.dataset.n){const mt=$('#mt').getBoundingClientRect(),a=sel.getBoundingClientRect(),c=t.getBoundingClientRect();$('#ov').insertAdjacentHTML('beforeend',`<line x1="${a.right-mt.left}" y1="${a.top+a.height/2-mt.top}" x2="${c.left-mt.left}" y2="${c.top+c.height/2-mt.top}" stroke="#3ecf7a" stroke-width="6" stroke-linecap="round"/>`);sel.classList.remove('sel');sel.classList.add('done');t.classList.add('done');sel=null;sfx(true);snow();matched++;stats.correct++;stats.score+=5;stats.byQ.push({stage:3,q:q+1,ok:true});$('#msg').textContent='آفرین '+studentName+'! 🌟';if(matched==6){stopTimer();applause();setTimeout(advance,1200)}}else{t.classList.add('bad');sfx(false);stats.wrong++;stats.byQ.push({stage:3,q:q+1,ok:false});stats.lives--;updateHearts();$('#msg').textContent='دوباره امتحان کن '+studentName+' 💪';setTimeout(()=>t.classList.remove('bad'),500);if(stats.lives<=0){locked=true;stopTimer();setTimeout(()=>end(true),900)}}}
+
+function q4(){let a=rnd(MAXN+1),b=rnd(MAXN+1);if(a===b)return q4();const askMore=rnd(2)===0;const correct=askMore?Math.max(a,b):Math.min(a,b);const opts=shuf([a,b]);$('#app').innerHTML=head()+`<div class="card"><div class="big">${studentName} جان، ${askMore?'کدام بزرگ‌تر است؟':'کدام کوچک‌تر است؟'}</div><div class="cmpbox"><b>${fa(a)}</b><span style="font-size:40px;color:#ffd166">و</span><b>${fa(b)}</b></div><div class="opts" style="margin-top:18px">${opts.map(o=>`<button class="opt" onclick="pick(this,${o==correct})">${fa(o)}</button>`).join('')}</div><div class="tbar"><i id="tbar" style="width:100%"></i></div><div class="msg" id="msg"></div></div>`;startTimer(40)}
+
+function describe(score){if(score>=90)return'خیلی خوب';if(score>=75)return'خوب';if(score>=55)return'قابل قبول';return'نیاز به تلاش'}
+function end(dead=false){stopTimer();const total=stats.correct+stats.wrong||1;const pct=Math.round(stats.correct/total*100);const desc=describe(pct);const stars=pct>=90?'⭐⭐⭐⭐':pct>=75?'⭐⭐⭐':pct>=55?'⭐⭐':'⭐';const color=pct>=90?'#4be08a':pct>=75?'#7ee8fa':pct>=55?'#ffd166':'#ff6b6b';const thanks=dead?`متأسفانه جان‌هایت تمام شد. اما تلاشت ارزشمند بود ${studentName} جان. معلم از تو تشکر می‌کند و مطمئن است دفعه بعد بهتر می‌شوی! 🌱`:`${studentName} جان، معلم از تلاش و صبر تو بسیار سپاسگزار است. تو امروز خوش درخشیدی! 🌟`;$('#app').innerHTML=`<div class="card end" style="margin-top:16px"><div class="stars">${stars}</div><div style="font-size:48px">${dead?'💔':'🏆🎉'}</div><h1>${dead?'بازی تمام شد':'آفرین '+studentName+'!'}</h1><p class="big" style="color:${color}">ارزیابی: ${desc}</p><div class="thank">${thanks}</div><p>امتیاز نهایی: ⭐ ${fa(stats.score)}</p><p>پاسخ درست: ${fa(stats.correct)} -- پاسخ نادرست: ${fa(stats.wrong)}</p><p>درصد موفقیت: ${fa(pct)}٪</p><p>جان باقی‌مانده: ${fa(stats.lives)} از ${fa(START_LIVES)}</p><button class="btn" onclick="startGame()">بازی دوباره 🔁</button><button class="btn gray" onclick="home()">صفحه اول</button></div><div class="foot">طراح: مرجان عبداله‌خانی</div>`;sfx(!dead);snow();if(!dead)applause();saveResult(pct,desc,dead)}
+function saveResult(pct,desc,dead){try{const all=JSON.parse(localStorage.getItem('ab_results3')||'[]');all.push({name:studentName,date:new Date().toLocaleString('fa-IR'),correct:stats.correct,wrong:stats.wrong,pct,desc,score:stats.score,lives:stats.lives,dead,byQ:stats.byQ});localStorage.setItem('ab_results3',JSON.stringify(all))}catch(e){}}
+
+function teacherPanel(){if(teacherOpen){teacherOpen=false;home();return}const pass=prompt('رمز معلم را وارد کنید:');if(pass!=='1234'){alert('رمز نادرست است!');return}teacherOpen=true;let all=[];try{all=JSON.parse(localStorage.getItem('ab_results3')||'[]')}catch(e){}const wrongs=all.filter(r=>r.wrong>0);let rows=all.slice().reverse().map(r=>`<tr><td>${r.name}</td><td>${r.date}</td><td>${fa(r.correct)}</td><td>${fa(r.wrong)}</td><td>${fa(r.pct)}٪</td><td>${fa(r.score)}</td><td>${fa(r.lives??0)}/${fa(START_LIVES)}</td><td>${r.desc}</td></tr>`).join('');let wrows=wrongs.slice().reverse().map(r=>{const bad=(r.byQ||[]).filter(x=>!x.ok).map(x=>`م${fa(x.stage)}-س${fa(x.q)}`).join(' , ');return `<tr><td>${r.name}</td><td><span class="badge b-no">${fa(r.wrong)}</span></td><td>${bad||'-'}</td></tr>`}).join('');$('#app').innerHTML=`<div class="card" style="margin-top:14px"><h1>پنل معلم 🔐</h1><div class="sub">طراح: مرجان عبداله‌خانی</div><div class="teacher"><b>خلاصه نتایج دانش‌آموزان</b><table><tr><th>نام</th><th>تاریخ</th><th>درست</th><th>نادرست</th><th>درصد</th><th>امتیاز</th><th>جان</th><th>ارزیابی</th></tr>${rows||'<tr><td colspan="8">هنوز نتیجه‌ای ثبت نشده</td></tr>'}</table><br><b>دانش‌آموزانی که پاسخ نادرست داده‌اند ⚠️</b><table><tr><th>نام</th><th>تعداد نادرست</th><th>سوال‌های نادرست</th></tr>${wrows||'<tr><td colspan="3">همه پاسخ‌ها درست بوده 🎉</td></tr>'}</table></div><br><button class="btn gray" onclick="teacherOpen=false;home()">بازگشت</button><button class="btn gray" onclick="if(confirm('همه نتایج پاک شود؟')){localStorage.removeItem('ab_results3');teacherPanel();teacherPanel()}">پاک کردن نتایج</button></div>`}
+
+home();
+</script>
+</body>
+</html>
